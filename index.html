@@ -1,0 +1,145 @@
+# web-intro-edit1
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sơ đồ Luồng Giao Tiếp HTTP Request - Response</title>
+  <style>
+    /* Reset CSS cơ bản và thiết lập font chữ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    
+    /* Cấu trúc container chính */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    header h1 {
+      color: #2c3e50;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #7f8c8d;
+    }
+
+    /* Định dạng danh sách các bước dạng Card Grid */
+    .flow-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      list-style-type: none;
+      position: relative;
+    }
+
+    /* Định dạng từng thẻ Card (li) */
+    .flow-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      border-top: 5px solid #3498db;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .flow-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Tạo số thứ tự lớn làm điểm nhấn */
+    .step-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #e1e8ed;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      line-height: 1;
+    }
+
+    /* Tiêu đề và nội dung trong card */
+    .flow-card h3 {
+      color: #2c3e50;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      padding-right: 30px;
+    }
+    .flow-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Hiệu ứng màu sắc riêng biệt cho từng bước để tăng tính trực quan */
+    .flow-card:nth-child(1) { border-top-color: #3498db; } /* Blue */
+    .flow-card:nth-child(2) { border-top-color: #f1c40f; } /* Yellow */
+    .flow-card:nth-child(3) { border-top-color: #e67e22; } /* Orange */
+    .flow-card:nth-child(4) { border-top-color: #2ecc71; } /* Green */
+
+    /* Responsive điều chỉnh khoảng cách trên màn hình nhỏ */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      .flow-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Sơ đồ quy trình HTTP Request - Response</h1>
+      <p>Mô hình tuần tự các bước tương tác cơ bản giữa Máy khách (Client) và Máy chủ (Server) trên môi trường Web</p>
+    </header>
+
+    <section class="flow-section">
+      <ol class="flow-list">
+        
+        <li class="flow-card">
+          <span class="step-number">01</span>
+          <h3>Client Request</h3>
+          <p>Người dùng tương tác (nhập URL, click link). Trình duyệt khởi tạo một gói tin HTTP Request mang theo các thông tin (Method, Headers, Body) và gửi đi qua môi trường mạng.</p>
+        </li>
+
+        <li class="flow-card">
+          <span class="step-number">02</span>
+          <h3>Server Xử Lý</h3>
+          <p>Hệ thống máy chủ nhận gói tin Request, bộ phận Back-end phân tích yêu cầu, thực thi logic mã nguồn, truy vấn cơ sở dữ liệu (Database) nếu cần để tổng hợp dữ liệu phản hồi.</p>
+        </li>
+
+        <li class="flow-card">
+          <span class="step-number">03</span>
+          <h3>Server Response</h3>
+          <p>Dữ liệu sau khi xử lý được máy chủ đóng gói vào thông điệp HTTP Response (chứa mã trạng thái như 200 OK, kiểu dữ liệu Content-Type) và gửi ngược trở lại thiết bị gửi yêu cầu.</p>
+        </li>
+
+        <li class="flow-card">
+          <span class="step-number">04</span>
+          <h3>Browser Hiển Thị</h3>
+          <p>Trình duyệt nhận gói tin phản hồi, bóc tách cấu trúc tài nguyên (HTML, CSS, JS), tiến hành dựng cây dữ liệu DOM/CSSOM và vẽ (Paint) giao diện trực quan lên màn hình cho người dùng.</p>
+        </li>
+
+      </ol>
+    </section>
+  </main>
+
+</body>
+</html>
